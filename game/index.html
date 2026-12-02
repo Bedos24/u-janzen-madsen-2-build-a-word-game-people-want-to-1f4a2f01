@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Words — a word game where letters echo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app" aria-label="Echo Words game">
+  <header class="topbar">
+    <h1 class="title">ECHO <span>WORDS</span></h1>
+    <p class="tagline">Spell words. Chase the echo. Beat 120 points in 90 seconds.</p>
+  </header>
+
+  <section id="screen-start" class="screen">
+    <div class="card howto">
+      <h2>How to play</h2>
+      <ol class="rules">
+        <li><strong>Build words</strong> from the 7 letters in your rack. Click tiles or type — each letter can be used once per word. Words need 3+ letters and must be real words.</li>
+        <li><strong>The Echo twist:</strong> after every word you spell, one letter in your rack starts to <em>echo</em> (it glows gold). Use the echo letter in your next word and that word scores <strong>double</strong> — keep using it and the echo chain grows: ×2, ×3, ×4… Miss it and the chain breaks.</li>
+        <li><strong>Score 120 points in 90 seconds</strong> to win the round. Used letters melt away and fresh ones drop in, so the rack never runs dry.</li>
+      </ol>
+      <div class="controls">
+        <span><kbd>A</kbd>–<kbd>Z</kbd> type letters</span>
+        <span><kbd>Enter</kbd> spell the word</span>
+        <span><kbd>Backspace</kbd> undo a letter</span>
+        <span><kbd>Esc</kbd> clear the word</span>
+        <span>Mouse: click tiles to add them</span>
+      </div>
+      <button id="btn-start" class="big-button" type="button">Start the round</button>
+      <p class="fineprint">No sign-up, no network, no timer tricks — just you and the letters.</p>
+    </div>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span><span class="hud-sub">target 120</span></div>
+      <div class="hud-box"><span class="hud-label">Time</span><span id="hud-time" class="hud-value">90</span><span class="hud-sub">seconds left</span></div>
+      <div class="hud-box"><span class="hud-label">Echo chain</span><span id="hud-chain" class="hud-value">×1</span><span class="hud-sub" id="hud-chain-sub">spell the gold letter</span></div>
+    </div>
+
+    <div id="rack" class="rack" aria-label="Letter rack"></div>
+
+    <div class="current-word-row">
+      <div id="current-word" class="current-word" aria-live="polite"><span class="placeholder">Type or click letters…</span></div>
+      <button id="btn-clear" class="small-button" type="button">Clear</button>
+      <button id="btn-spell" class="small-button primary" type="button">Spell it ⏎</button>
+    </div>
+
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+
+    <div class="found-panel">
+      <h2>Words you spelled <span id="found-count">(0)</span></h2>
+      <ul id="found-list" class="found-list"></ul>
+      <p id="found-empty" class="found-empty">No words yet — your first word sets the echo going.</p>
+    </div>
+  </section>
+
+  <section id="screen-end" class="screen" hidden>
+    <div class="card end-card">
+      <h2 id="end-title">Time's up!</h2>
+      <p id="end-line" class="end-line"></p>
+      <div class="end-stats">
+        <div class="end-stat"><span class="hud-label">Final score</span><span id="end-score" class="hud-value">0</span></div>
+        <div class="end-stat"><span class="hud-label">Words spelled</span><span id="end-words" class="hud-value">0</span></div>
+        <div class="end-stat"><span class="hud-label">Best word</span><span id="end-best" class="hud-value">—</span></div>
+        <div class="end-stat"><span class="hud-label">Longest echo chain</span><span id="end-chain" class="hud-value">×1</span></div>
+      </div>
+      <h3>Your round</h3>
+      <ul id="end-list" class="found-list"></ul>
+      <button id="btn-again" class="big-button" type="button">Play again</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
